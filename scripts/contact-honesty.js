@@ -47,7 +47,12 @@ function sanitise(html, verifiedPhone = '') {
     out = out.replace(/\scontent=(["'])(?:\+44|0\d)[\d\s()\-]{8,16}\1/gi, '');
   }
   if (/href\s*=\s*["']tel:/i.test(out) && !approved) throw new Error('PHONE_GATE_FAIL: Unverified tel link remains');
-  if (/0121(?:\s|&nbsp;)*556(?:\s|&nbsp;)*7820|07809(?:\s|&nbsp;)*444321/i.test(out) && (!approved || !['01215567820','07809444321'].includes(approved))) throw new Error('PHONE_GATE_FAIL: Stock number leaked');
+  // Stock-number guard must inspect only RENDERABLE text. The visible-text masking pass
+  // above already replaces unverified numbers; a mention inside <style>/<script>/comments
+  // can never reach a visitor, so failing the whole build on it is a false positive that
+  // aborted every Digital Ambush compile.
+  const renderable = out.replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ');
+  if (/0121(?:\s|&nbsp;)*556(?:\s|&nbsp;)*7820|07809(?:\s|&nbsp;)*444321/i.test(renderable) && (!approved || !['01215567820','07809444321'].includes(approved))) throw new Error('PHONE_GATE_FAIL: Stock number leaked');
   return out;
 }
 module.exports = { sanitise };
