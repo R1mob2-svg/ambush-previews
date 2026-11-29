@@ -1,0 +1,28 @@
+{
+  "schema": "digital-ambush.photo-pool-curation.v1",
+  "created_at": "2026-11-29T10:35:00Z",
+  "created_by": "NEO cron 1d1d223d",
+  "basis": "Brain memo 2026-11-29T07Z_RECOVERY: photo-cache/ absent on clean checkout + subject-level misclassification. Not a licence failure.",
+  "hydrate_mode": "scripts/overnight-builder.js hydrateCommonsPhoto() re-fetches + re-verifies licence/author from Commons at build time; pool local_file paths are merely non-portable pointers.",
+  "reject_subject": [
+    {
+      "note": "176 Baños cementerio (12524534635).jpg",
+      "trade_claimed": "builder",
+      "reason": "Public toilet block in an Ecuadorian cemetery. Not a UK building/joinery subject. Would fail ASSET_UNVERIFIED subject gate."
+    },
+    {
+      "note": "Avenida de Juan Andres, 2016 (05|07|08).jpg",
+      "trade_claimed": "gas_engineer",
+      "reason": "Generic Spanish street scene, no gas works visible. Not a gas engineer subject."
+    }
+  ],
+  "verify_ok_this_run": [
+    {"trade": "electrician", "all_3": "Commons 200 + CC BY-SA 3.0/4.0"},
+    {"trade": "roofer", "all_3": "Commons 200 + CC0/CC BY-SA 4.0 — Dachdecker Roofing work 1/2 are on-trade"},
+    {"trade": "builder", "two_of_three": "scaffolding + construction site on-trade; third rejected above"},
+    {"note": "Commons API returned HTTP 429 on several rapid probes — pacing required, not a rights failure"}
+  ],
+  "consequence": "Pool is usable again for trades with >=1 verified on-trade subject (electrician, roofer, builder, plumbing, heating). gas_engineer has 0 verified subjects until new referenced files are added. Trades with only period-art/street subjects (joinery book plates, painter PikiWiki street) still need subject review before use.",
+  "customer_send": 0,
+  "next_action": "Builder may resume on trades with verified subjects; gas_engineer and art-heavy trades stay blocked pending referenced replacements."
+}
